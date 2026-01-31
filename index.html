@@ -3,17 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Press a button to hear a programming joke read aloud.">
+    <meta name="theme-color" content="#45badd">
     <title>Joke Teller</title>
     <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://sv443.net" crossorigin>
+    <link rel="preconnect" href="https://api.voicerss.org" crossorigin>
+    <link rel="preload" href="robot.gif" as="image" type="image/gif">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <button id="button">Tell Me A Joke</button>    
+        <button id="button" type="button">Tell Me A Joke</button>    
         <audio id="audio" controls hidden></audio>   
     </div>
     <!-- Script -->
-    <script src="voiceRSS.js"></script>
-    <script src="script.js"></script>
+    <script src="voiceRSS.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

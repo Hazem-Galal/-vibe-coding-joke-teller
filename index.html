@@ -3,16 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A fun joke teller app that fetches programming jokes and reads them aloud using text-to-speech.">
+    <meta name="theme-color" content="#45badd">
+    
     <title>Joke Teller</title>
+    
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
+    
+    <!-- Preconnect to external APIs for faster initial requests -->
+    <link rel="preconnect" href="https://v2.jokeapi.dev">
+    <link rel="preconnect" href="https://api.voicerss.org">
+    
+    <!-- DNS prefetch as fallback for browsers that don't support preconnect -->
+    <link rel="dns-prefetch" href="https://v2.jokeapi.dev">
+    <link rel="dns-prefetch" href="https://api.voicerss.org">
+    
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <button id="button">Tell Me A Joke</button>    
-        <audio id="audio" controls hidden></audio>   
+        <button id="button" type="button" aria-label="Tell me a joke">Tell Me A Joke</button>
+        <audio id="audio" controls hidden aria-label="Joke audio player"></audio>
     </div>
-    <!-- Script -->
+    
+    <!-- Scripts loaded at end of body for better performance -->
     <script src="voiceRSS.js"></script>
     <script src="script.js"></script>
 </body>

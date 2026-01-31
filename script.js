@@ -1,18 +1,22 @@
+// Cache DOM elements
 const button = document.getElementById('button');
 const audioElement = document.getElementById('audio');
 
-// Disable/Enable Button
-function toggleButton() {
-  button.disabled = !button.disabled;
-}
+// API configuration
+const JOKE_API_URL = 'https://v2.jokeapi.dev/joke/Programming?blacklistFlags=nsfw,religious,political,racist,sexist,explicit';
+const VOICE_API_KEY = 'e985f868e96c46d9b0789c3855350152';
+
+// Button state management
+const disableButton = () => { button.disabled = true; };
+const enableButton = () => { button.disabled = false; };
 
 // VoiceRSS Speech Function
 function tellMe(joke) {
-  const jokeString = joke.trim().replace(/ /g, '%20');
-  // VoiceRSS Speech Parameters
+  // Use encodeURIComponent for proper URL encoding of all special characters
+  const jokeString = encodeURIComponent(joke.trim());
+  
   VoiceRSS.speech({
-    // Normally, don't write out API Keys like this, but an exception made here because it's free.
-    key: 'e985f868e96c46d9b0789c3855350152',
+    key: VOICE_API_KEY,
     src: jokeString,
     hl: 'en-us',
     r: 0,
@@ -22,28 +26,43 @@ function tellMe(joke) {
   });
 }
 
+// Extract joke text from API response
+function extractJoke(data) {
+  // Two-part jokes have setup and delivery, single jokes just have joke
+  return data.setup 
+    ? `${data.setup} ... ${data.delivery}` 
+    : data.joke;
+}
+
 // Get jokes from Joke API
 async function getJokes() {
-  let joke = '';
-  const apiUrl = 'https://sv443.net/jokeapi/v2/joke/Programming?blacklistFlags=nsfw,racist,sexist';
+  // Disable button immediately to prevent double-clicks
+  disableButton();
+  
   try {
-    const response = await fetch(apiUrl);
-    const data = await response.json();
-    // Assign One or Two Part Joke
-    if (data.setup) {
-      joke = `${data.setup} ... ${data.delivery}`;
-    } else {
-      joke = data.joke;
+    const response = await fetch(JOKE_API_URL);
+    
+    // Validate response status
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
     }
-    // Passing Joke to VoiceRSS API
+    
+    const data = await response.json();
+    
+    // Check for API error responses
+    if (data.error) {
+      throw new Error(data.message || 'Failed to fetch joke');
+    }
+    
+    const joke = extractJoke(data);
     tellMe(joke);
-    // Disable Button
-    toggleButton();
   } catch (error) {
-    // Catch Error Here
+    console.error('Error fetching joke:', error);
+    // Re-enable button on error so user can try again
+    enableButton();
   }
 }
 
 // Event Listeners
 button.addEventListener('click', getJokes);
-audioElement.addEventListener('ended', toggleButton);
+audioElement.addEventListener('ended', enableButton);

@@ -1,14 +1,16 @@
 const button = document.getElementById('button');
 const audioElement = document.getElementById('audio');
+const API_URL =
+  'https://sv443.net/jokeapi/v2/joke/Programming?blacklistFlags=nsfw,racist,sexist';
 
 // Disable/Enable Button
-function toggleButton() {
-  button.disabled = !button.disabled;
+function setButtonDisabled(isDisabled) {
+  button.disabled = isDisabled;
 }
 
 // VoiceRSS Speech Function
 function tellMe(joke) {
-  const jokeString = joke.trim().replace(/ /g, '%20');
+  const jokeString = encodeURIComponent(joke.trim());
   // VoiceRSS Speech Parameters
   VoiceRSS.speech({
     // Normally, don't write out API Keys like this, but an exception made here because it's free.
@@ -25,9 +27,12 @@ function tellMe(joke) {
 // Get jokes from Joke API
 async function getJokes() {
   let joke = '';
-  const apiUrl = 'https://sv443.net/jokeapi/v2/joke/Programming?blacklistFlags=nsfw,racist,sexist';
+  setButtonDisabled(true);
   try {
-    const response = await fetch(apiUrl);
+    const response = await fetch(API_URL, { cache: 'no-store' });
+    if (!response.ok) {
+      throw new Error(`Joke API error: ${response.status}`);
+    }
     const data = await response.json();
     // Assign One or Two Part Joke
     if (data.setup) {
@@ -37,13 +42,13 @@ async function getJokes() {
     }
     // Passing Joke to VoiceRSS API
     tellMe(joke);
-    // Disable Button
-    toggleButton();
   } catch (error) {
-    // Catch Error Here
+    console.error('Failed to fetch joke', error);
+    setButtonDisabled(false);
   }
 }
 
 // Event Listeners
 button.addEventListener('click', getJokes);
-audioElement.addEventListener('ended', toggleButton);
+audioElement.addEventListener('ended', () => setButtonDisabled(false));
+audioElement.addEventListener('error', () => setButtonDisabled(false));

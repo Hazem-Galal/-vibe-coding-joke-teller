@@ -8,7 +8,7 @@ function toggleButton() {
 
 // VoiceRSS Speech Function
 function tellMe(joke) {
-  const jokeString = joke.trim().replace(/ /g, '%20');
+  const jokeString = encodeURIComponent(joke.trim());
   // VoiceRSS Speech Parameters
   VoiceRSS.speech({
     // Normally, don't write out API Keys like this, but an exception made here because it's free.
@@ -25,10 +25,18 @@ function tellMe(joke) {
 // Get jokes from Joke API
 async function getJokes() {
   let joke = '';
-  const apiUrl = 'https://sv443.net/jokeapi/v2/joke/Programming?blacklistFlags=nsfw,racist,sexist';
+  const apiUrl = 'https://v2.jokeapi.dev/joke/Programming?blacklistFlags=nsfw,religious,political,racist,sexist,explicit';
   try {
+    toggleButton();
+    button.textContent = 'Loading...';
     const response = await fetch(apiUrl);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
     const data = await response.json();
+    if (data.error) {
+      throw new Error('Failed to fetch joke');
+    }
     // Assign One or Two Part Joke
     if (data.setup) {
       joke = `${data.setup} ... ${data.delivery}`;
@@ -37,13 +45,17 @@ async function getJokes() {
     }
     // Passing Joke to VoiceRSS API
     tellMe(joke);
-    // Disable Button
-    toggleButton();
   } catch (error) {
-    // Catch Error Here
+    console.error('Error fetching joke:', error);
+    button.textContent = 'Tell Me A Joke';
+    toggleButton();
+    alert('Oops! Could not fetch a joke. Please try again.');
   }
 }
 
 // Event Listeners
 button.addEventListener('click', getJokes);
-audioElement.addEventListener('ended', toggleButton);
+audioElement.addEventListener('ended', () => {
+  toggleButton();
+  button.textContent = 'Tell Me A Joke';
+});

@@ -1,5 +1,11 @@
 /* ROBOT.GIF from Giphy - https://giphy.com/gifs/robot-cinema-4d-eyedesyn-3o7abtn7DuREEpsyWY */
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   box-sizing: border-box;
 }
@@ -7,6 +13,7 @@ html {
 body {
   margin: 0;
   background: #45badd;
+  overflow: hidden;
 }
 
 .container {
@@ -34,6 +41,8 @@ button {
   border: none;
   border-radius: 5px;
   box-shadow: 2px 2px 20px 10px rgba(0, 0, 0, 0.2);
+  transition: filter 0.2s ease, transform 0.1s ease;
+  will-change: transform;
 }
 
 button:hover {
@@ -47,6 +56,7 @@ button:active {
 button:disabled {
   cursor: default;
   filter: brightness(30%);
+  pointer-events: none;
 }
 
 /* Media Query: Tablet or Smaller */

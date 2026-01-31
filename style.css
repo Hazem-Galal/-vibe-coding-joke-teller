@@ -1,62 +1,92 @@
 /* ROBOT.GIF from Giphy - https://giphy.com/gifs/robot-cinema-4d-eyedesyn-3o7abtn7DuREEpsyWY */
 
+/* CSS Custom Properties for easy theming */
+:root {
+  --color-primary: #ff3482;
+  --color-background: #45badd;
+  --color-text: #fff;
+  --button-width: 200px;
+  --button-height: 50px;
+  --border-radius: 5px;
+  --shadow-light: 2px 2px 20px 10px rgba(0, 0, 0, 0.2);
+  --shadow-heavy: 5px 5px 30px 20px rgba(0, 0, 0, 0.5);
+  --transition-fast: 150ms ease;
+}
+
+/* Box-sizing reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: #45badd;
+  background: var(--color-background);
 }
 
 .container {
-  height: 100vh;
-  width: 100vw;
+  min-height: 100vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: url('./robot.gif');
-  background-size: contain;
-  background-position: left center;
-  background-repeat: no-repeat;
+  background: url('./robot.gif') no-repeat left center / contain;
 }
 
 button {
   cursor: pointer;
-  outline: none;
-  width: 200px;
-  height: 50px;
+  width: var(--button-width);
+  height: var(--button-height);
   font-family: Courier, monospace;
-  font-size: 20px;
-  color: white;
-  background: #ff3482;
+  font-size: 1.25rem;
+  color: var(--color-text);
+  background: var(--color-primary);
   border: none;
-  border-radius: 5px;
-  box-shadow: 2px 2px 20px 10px rgba(0, 0, 0, 0.2);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+  transition: filter var(--transition-fast), transform var(--transition-fast);
 }
 
-button:hover {
+/* Accessible focus state - visible ring instead of removing outline */
+button:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+button:hover:not(:disabled) {
   filter: brightness(95%);
 }
 
-button:active {
+button:active:not(:disabled) {
   transform: scale(0.98);
 }
 
 button:disabled {
-  cursor: default;
+  cursor: not-allowed;
   filter: brightness(30%);
 }
 
 /* Media Query: Tablet or Smaller */
 @media screen and (max-width: 1000px) {
   .container {
-    background-position: center center;
+    background-position: center;
     background-size: cover;
   }
 
   button {
-    box-shadow: 5px 5px 30px 20px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-heavy);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
   }
 }

@@ -1,0 +1,9 @@
+{
+  "name": "weather-lambda",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "description": "AWS Lambda handler for weather (Open-Meteo)",
+  "license": "UNLICENSED"
+}
+

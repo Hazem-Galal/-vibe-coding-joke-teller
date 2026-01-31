@@ -2,13 +2,18 @@ const button = document.getElementById('button');
 const audioElement = document.getElementById('audio');
 
 // Disable/Enable Button
-function toggleButton() {
+function toggleButton(forceDisabled) {
+  if (typeof forceDisabled === 'boolean') {
+    button.disabled = forceDisabled;
+    return;
+  }
   button.disabled = !button.disabled;
 }
 
 // VoiceRSS Speech Function
 function tellMe(joke) {
-  const jokeString = joke.trim().replace(/ /g, '%20');
+  const jokeString = encodeURIComponent(String(joke ?? '').trim());
+  if (!jokeString) return;
   // VoiceRSS Speech Parameters
   VoiceRSS.speech({
     // Normally, don't write out API Keys like this, but an exception made here because it's free.
@@ -28,6 +33,9 @@ async function getJokes() {
   const apiUrl = 'https://sv443.net/jokeapi/v2/joke/Programming?blacklistFlags=nsfw,racist,sexist';
   try {
     const response = await fetch(apiUrl);
+    if (!response.ok) {
+      throw new Error(`Joke API error: ${response.status} ${response.statusText}`);
+    }
     const data = await response.json();
     // Assign One or Two Part Joke
     if (data.setup) {
@@ -38,9 +46,11 @@ async function getJokes() {
     // Passing Joke to VoiceRSS API
     tellMe(joke);
     // Disable Button
-    toggleButton();
+    toggleButton(true);
   } catch (error) {
-    // Catch Error Here
+    console.error('Failed to get joke:', error);
+    tellMe('Sorry, I could not fetch a joke right now.');
+    toggleButton(false);
   }
 }
 

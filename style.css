@@ -1,5 +1,12 @@
 /* ROBOT.GIF from Giphy - https://giphy.com/gifs/robot-cinema-4d-eyedesyn-3o7abtn7DuREEpsyWY */
 
+/* Box-sizing reset - apply to all elements for consistent sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   box-sizing: border-box;
 }
@@ -34,18 +41,20 @@ button {
   border: none;
   border-radius: 5px;
   box-shadow: 2px 2px 20px 10px rgba(0, 0, 0, 0.2);
+  /* Add transitions for smooth state changes */
+  transition: filter 0.2s ease, transform 0.1s ease;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   filter: brightness(95%);
 }
 
-button:active {
+button:active:not(:disabled) {
   transform: scale(0.98);
 }
 
 button:disabled {
-  cursor: default;
+  cursor: not-allowed;
   filter: brightness(30%);
 }
 

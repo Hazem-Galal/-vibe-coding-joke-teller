@@ -1,0 +1,12 @@
+{
+  "name": "weather-lambda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AWS Lambda function to fetch current weather via OpenWeatherMap",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  }
+}
+

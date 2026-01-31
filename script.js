@@ -1,14 +1,18 @@
+'use strict';
+
 const button = document.getElementById('button');
-const audioElement = document.getElementById('audio');
+// VoiceRSS SDK expects a global `audioElement` variable to exist.
+// It is referenced inside `voiceRSS.js` when audio is returned.
+window.audioElement = document.getElementById('audio');
 
 // Disable/Enable Button
-function toggleButton() {
-  button.disabled = !button.disabled;
+function setButtonDisabled(disabled) {
+  button.disabled = Boolean(disabled);
 }
 
 // VoiceRSS Speech Function
 function tellMe(joke) {
-  const jokeString = joke.trim().replace(/ /g, '%20');
+  const jokeString = encodeURIComponent(String(joke).trim());
   // VoiceRSS Speech Parameters
   VoiceRSS.speech({
     // Normally, don't write out API Keys like this, but an exception made here because it's free.
@@ -24,10 +28,16 @@ function tellMe(joke) {
 
 // Get jokes from Joke API
 async function getJokes() {
+  // Prevent double-clicks before the fetch completes.
+  setButtonDisabled(true);
+
   let joke = '';
   const apiUrl = 'https://sv443.net/jokeapi/v2/joke/Programming?blacklistFlags=nsfw,racist,sexist';
   try {
     const response = await fetch(apiUrl);
+    if (!response.ok) {
+      throw new Error(`Joke API error: ${response.status} ${response.statusText}`);
+    }
     const data = await response.json();
     // Assign One or Two Part Joke
     if (data.setup) {
@@ -37,13 +47,14 @@ async function getJokes() {
     }
     // Passing Joke to VoiceRSS API
     tellMe(joke);
-    // Disable Button
-    toggleButton();
   } catch (error) {
-    // Catch Error Here
+    // Re-enable on failure so user can try again.
+    // eslint-disable-next-line no-console
+    console.error(error);
+    setButtonDisabled(false);
   }
 }
 
 // Event Listeners
 button.addEventListener('click', getJokes);
-audioElement.addEventListener('ended', toggleButton);
+window.audioElement.addEventListener('ended', () => setButtonDisabled(false));

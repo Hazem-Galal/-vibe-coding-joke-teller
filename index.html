@@ -3,15 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Press the button to hear a programming joke read aloud.">
+    <meta name="theme-color" content="#45badd">
     <title>Joke Teller</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="style.css">
+    <link rel="preload" as="image" href="robot.gif">
 </head>
 <body>
-    <div class="container">
-        <button id="button">Tell Me A Joke</button>    
-        <audio id="audio" controls hidden></audio>   
-    </div>
+    <main class="container">
+        <button id="button" type="button" aria-controls="audio">Tell Me A Joke</button>
+        <audio id="audio" controls hidden></audio>
+        <noscript>This app requires JavaScript to tell jokes.</noscript>
+    </main>
     <!-- Script -->
     <script src="voiceRSS.js"></script>
     <script src="script.js"></script>

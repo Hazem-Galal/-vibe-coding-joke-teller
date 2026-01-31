@@ -1,12 +1,22 @@
 /* ROBOT.GIF from Giphy - https://giphy.com/gifs/robot-cinema-4d-eyedesyn-3o7abtn7DuREEpsyWY */
 
-html {
+/* Better box-sizing reset */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  height: 100%;
 }
 
 body {
   margin: 0;
+  min-height: 100%;
   background: #45badd;
+  /* Prevent layout shift */
+  overflow-x: hidden;
 }
 
 .container {
@@ -34,19 +44,43 @@ button {
   border: none;
   border-radius: 5px;
   box-shadow: 2px 2px 20px 10px rgba(0, 0, 0, 0.2);
+  /* Optimize transitions for better performance */
+  transition: filter 0.2s ease, transform 0.1s ease;
+  /* Hint browser about transformations */
+  will-change: transform, filter;
+  /* Prevent text selection */
+  user-select: none;
+  -webkit-user-select: none;
+  /* Better text rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   filter: brightness(95%);
 }
 
-button:active {
+button:active:not(:disabled) {
   transform: scale(0.98);
 }
 
 button:disabled {
-  cursor: default;
+  cursor: not-allowed;
   filter: brightness(30%);
+  /* Remove will-change when disabled to save resources */
+  will-change: auto;
+}
+
+/* Reduce motion for users with accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+    will-change: auto;
+  }
+  
+  button:active:not(:disabled) {
+    transform: none;
+  }
 }
 
 /* Media Query: Tablet or Smaller */
